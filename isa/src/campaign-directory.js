@@ -20,7 +20,6 @@ $(document).ready(function () {
     var campaignTable = $('#campaign_table').DataTable({
         processing: true,
         serverSide: true,
-        responsive: true,
         pageLength: 10,
         ajax: {
             url: '/api/campaigns',
@@ -59,12 +58,7 @@ $(document).ready(function () {
                 .css('cursor', 'pointer');
         },
         columnDefs: [
-            // Always keep campaign name visible
-            { targets: [0], responsivePriority: 1 },
-            // Keep Status visible even on smaller screens
-            { targets: statusColumn, responsivePriority: 2 },
-            // Actions can be hidden before Status if space is tight
-            { targets: actionsColumn, responsivePriority: 3, searchable: false },
+            { targets: actionsColumn, searchable: false },
             // Hidden helper columns
             { targets: booleanStatusColumn, visible: false },
             { targets: campaignDescColumn, visible: false }
